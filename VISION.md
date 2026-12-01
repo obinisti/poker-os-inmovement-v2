@@ -179,9 +179,25 @@ l'équité doit être livré et validé sur le corpus réel.
 
 ## 8. Risques ouverts / prochaines étapes
 
-- **Bloquant** : coder et valider l'ajustement ICM/bounty de l'équité
-  (`equity.py` le dit explicitement : ce n'est pas encore fait). Aucun
-  check-up push/fold ne part à un vrai joueur avant.
+- **Bloquant, en cours** : ajustement ICM/bounty de l'équité push/fold.
+  - **Fait (01/12/2026)** : `icm.py` — calcul ICM standard (modèle
+    Malmuth-Harville), exact par programmation dynamique pour un champ
+    restant ≤15 joueurs, approximé par simulation Monte Carlo au-delà ;
+    11 tests (`tests/test_icm.py`), dont plusieurs dérivés et vérifiés à la
+    main (pas de chiffre recopié d'une source externe). Prend en entrée des
+    stacks + une structure de gains déjà extraits — ne lit aucun fichier.
+  - **Pas fait** : lire le nombre de joueurs restants / leurs stacks / la
+    structure de gains depuis un vrai fichier Winamax. Confirmé le
+    01/12/2026 (Olivier) : Winamax fournit un fichier de synthèse de
+    tournoi séparé des hand histories, avec cette information — mais aucun
+    exemple réel n'est disponible pour l'instant pour écrire le parseur
+    (même exigence que pour `room_winamax.py` : durci sur un vrai fichier,
+    jamais deviné). À faire dès qu'un exemple réel est trouvé (dans le
+    client Winamax : Compte / Historique des parties, ou export RGPD).
+  - **Pas fait non plus** : relier `icm.py` à `pushfold.py`/`equity.py` pour
+    produire une vraie décision d'EV push/fold (nécessite aussi une range
+    de call réaliste par profondeur de stack — chantier distinct, non
+    commencé).
   - Formule de Priority Score (0,30×Impact + 0,25×Frequency +
   0,25×Confidence + 0,15×Trainability − 0,05×Effort) et seuils de confiance
   par détecteur : **hypothèses v0.1**, à recalibrer sur cohorte réelle — ne
