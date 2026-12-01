@@ -1,0 +1,227 @@
+# InMovement — Poker Improvement System — Mémoire vivante du projet
+
+*Document vivant : à mettre à jour à chaque décision structurante (pivot,
+verrouillage de scope, changement d'architecture) — pas seulement relu.
+Dernière mise à jour : 2026-12-01. Complète `poker-os-business-plan-revue.md`
+(revue business du 01/12, décision de pivot) et les packs archivés dans
+`docs/context-packs/` (état pré-pivot du 13/09/2026).*
+
+## 1. Pitch
+
+InMovement est un **"Personal Poker Improvement System"** : il dit au joueur
+**quoi travailler ensuite**, et pourquoi, à partir de ses vraies mains — ce
+n'est **ni un tracker** (pas de tableau de stats à explorer soi-même), **ni
+un solveur** (pas de comparaison à un optimum GTO abstrait), **ni un coach
+humain**. Il compare le joueur à **lui-même** dans des situations comparables,
+et relie chaque priorité à au plus deux ressources d'étude vérifiées.
+
+Projet solo, bootstrap, sans capital externe, opéré par Olivier.
+
+## 2. État au 01/12/2026
+
+- **Pivot stratégique acté le 01/12/2026** : le projet, conçu et construit
+  jusqu'ici pour le cash game 6-max (NLHE), est réécrit autour du **tournoi
+  (MTT)** — voir §5 et `poker-os-business-plan-revue.md`. Raison : le seul
+  corpus réel disponible (les propres mains d'Olivier, Winamax) est 100%
+  tournoi, et trois angles de marché indépendants (participation mondiale,
+  chiffre d'affaires France/Espagne régulés, stratégie produit du comparable
+  GTO Wizard) poussent tous vers le MTT plutôt que le cash.
+- **Avant le pivot** (état au 13/09/2026, détaillé dans les context-packs) :
+  pipeline d'intake en ligne sur `inmovmt.com` (OVH), premier passage
+  bout-en-bout validé le 02/09/2026 — mais sur mains **synthétiques**
+  uniquement. Zéro joueur réel, zéro check-up réel envoyé à cette date.
+- **Depuis le pivot** (fil technique, 01/12/2026) : bugs P0 corrigés et
+  validés sur 6 545+ vraies mains d'Olivier, couverture de parsing à 97,2%,
+  premier détecteur spécifiquement tournoi (push/fold) construit et
+  calibré sur ces vraies mains, rendu à deux registres de langage
+  (amateur/confirmé) implémenté pour push/fold et pour les Core 8.
+- **Prérequis bloquant non résolu** : l'équité utilisée par le détecteur
+  push/fold (`equity.py`) est une équité Monte Carlo **contre une main
+  adverse aléatoire**, **pas ajustée ICM/bounty**. Un vrai calcul d'EV de
+  push/fold demande une range de call réaliste par profondeur de stack et
+  un ajustement ICM — **pas encore livré**. Aucun check-up push/fold ne doit
+  être envoyé à un vrai joueur avant que ce soit fait et validé (cf. §9).
+
+## 3. Décisions verrouillées (à ne pas rejouer)
+
+Ce qui suit a déjà été tranché explicitement ; une nouvelle discussion dessus
+doit partir de ce qui a changé depuis, pas de zéro.
+
+**Business / go-to-market**
+- Bootstrap, pas de levée (décision du 21/08/2026, option levée ~150k€
+  étudiée puis écartée).
+- ICP large (pas restreint à des limites de mise), mix visé 60% récréatif
+  avancé / 40% grinder sérieux — reformulé pour le MTT en §7 de la revue
+  business (grinder MTT régulier → cœur de cible "joueur de tournois du
+  dimanche/séries" → haut de funnel récréatif occasionnel → pro MTT en
+  dernier → coach/stable hors scope).
+- Un seul tier payant, testé séquentiellement à 19€/29€/39€ par mois — pas
+  de test A/B simultané, pas de multi-tiers. Cible 3 000-5 000 abonnés
+  payants à 25-30€ ARPU (≈0,9-1,5M€ ARR), confirmée comme calibrage de
+  référence après le pivot (le pool de joueurs MTT France est plus large que
+  le pool cash, ce qui soutient l'atteignabilité sans changer la cible).
+- Pas de publicité payante au lancement ; canaux = communautés (ClubPoker,
+  r/poker), contenu, recherche, recommandation. Discord exclu comme canal
+  de recrutement à froid (relationnel/invitation uniquement).
+- North Star metric : **"Verified Improvement Cycles"** — explicitement pas
+  les téléchargements, le temps passé, ou le volume de mains.
+- Nom de marque : **InMovement** (`inmovmt.com`), après deux tentatives
+  abandonnées (Momentum, NextEdge — collisions de marque/domaine).
+- MTT standard (freezeout/rebuy, sans bounty) prioritaire au lancement ;
+  Mystery KO (ICM+bounty), Expresso (ICM hyper-court) et Payback différés,
+  pas abandonnés (décision du 01/12/2026, §6 de la revue business).
+
+**Produit**
+- Check-up en 10 écrans à structure fixe (complet → snapshot → priorité #1
+  → pourquoi maintenant → preuve → hypothèse → plan 7 jours → ressources
+  max 2 → pas maintenant → vérification).
+- **Jamais de score composite affiché au joueur** (toujours 3 chiffres bruts
+  à l'écran "pourquoi maintenant" : situations, sessions, confiance) — choix
+  de transparence tranché définitivement.
+- Max 2 ressources par recommandation, sélectionnées selon le format d'étude
+  préféré du joueur, avec rotation pour éviter de répéter les 2 mêmes liens
+  à chaque cycle mensuel (depuis le 17/09/2026).
+- Une priorité ne devient "#1 affichée" qu'en confiance **High**, même si un
+  autre détecteur a un score proche.
+- Niveau du joueur (amateur/confirmé) **déclaratif**, jamais inféré du
+  comportement (décision du 01/12/2026, `player_level.py`).
+- Pas de notion de leak "résolu" — le poker est jugé trop complexe pour
+  déclarer un leak définitivement corrigé.
+
+**Architecture technique**
+- Séparation stricte **déterministe / LLM** : le moteur calcule, le LLM
+  explique — jamais l'inverse. Choix de crédibilité, pas de commodité.
+- Comparaison toujours **à soi-même** (cohérence interne selon le contexte),
+  jamais à un benchmark GTO absolu — positionnement anti-solveur explicite.
+- Le moteur (Layers 2+) ne connaît que la **structure canonique**
+  (`hand_common.py`), jamais le texte brut ni la salle d'origine — un seul
+  endroit où vit la logique "quelle situation est-ce que je regarde".
+- Librairies établies plutôt que réécrites à la main quand la correction
+  n'est pas le risque à prendre sous contrainte de temps (ex. `treys` pour
+  l'évaluation de mains dans `equity.py`).
+- `process_submission.py` ne pousse jamais aucun envoi ou suppression
+  automatiquement — contrôle humain systématique avant toute action sur une
+  vraie soumission de joueur.
+
+**Site / recrutement**
+- Jamais de score ou de prix sur le site public avant la fin des tests de
+  pricing.
+- Formulation honnête : "analyse automatisée, mais chaque rapport est relu
+  et approuvé personnellement avant envoi" (pas "service manuel").
+- Le mot "IA" délibérément évité dans la communication publique (pas un
+  oubli).
+- Règle "contribuer avant de promouvoir" sur ClubPoker.
+
+## 4. Architecture technique (pipeline à 6 couches)
+
+```
+1. Parse            room_winamax.py / room_pokerstars.py / room_ggpoker.py
+                     texte propriétaire de salle -> structure canonique
+2. Situations        hand_common.py (structure canonique partagée)
+3. Metrics          )
+4. Detection         } detect.py — Core 8 + détecteur pilote push/fold
+5. Prioritization   )            (pushfold.py)
+6. Recommendation    build_report.py (+ explain_levels.py / explain_pushfold.py
+                     pour le rendu à deux registres amateur/confirmé)
+```
+
+- **Core 8** (cash game, hérité pré-pivot) : BB vs BTN preflop defense,
+  Fold vs flop c-bet, C-bet flop frequency, Fold vs turn barrel, Turn barrel
+  after flop c-bet, 3-bet frequency by position, Fold to 3-bet, Steal/defend
+  steal.
+- **Push/fold** (MTT, ajouté 01/12/2026, `pushfold.py`) : limité aux tables
+  2-3 joueurs, stack effectif Hero ≤ 20bb, nécessite cartes Hero et bb
+  connus ; classe open-shove / vs-shove / open-fold ; équité calculée via
+  `equity.py` (Monte Carlo, **pas encore ICM-aware**, cf. §9).
+- **Resource Graph** : 178 ressources vérifiées manuellement
+  (`resource_graph.xlsx`, audit du 02/09/2026), lues par `resource_graph.py`
+  — jamais d'URL inventée.
+- Salles de lancement, par ordre de maturité : **Winamax** (adaptateur
+  durci sur 7 209 vraies mains de tournoi, 90,8%→97,2% de parsing après les
+  correctifs du 01/12), **PokerStars** (écrit à partir du format documenté,
+  jamais validé sur un export réel en masse), **GGPoker** (écrit à partir de
+  2 vraies mains postées publiquement, jamais testé en masse).
+
+## 5. Le pivot MTT — ce qui change, ce qui reste
+
+| | Avant le pivot (≤13/09/2026) | Après le pivot (01/12/2026) |
+|---|---|---|
+| Format cible | Cash 6-max NLHE | MTT standard (freezeout/rebuy) |
+| Scope lock | §2.0 Playbook : MTT explicitement hors scope ("ICM et profondeur de stack variable invalident les seuils") | §2.0 remplacé, pas réconcilié — le motif technique devient une spec à construire (équité ICM-aware), pas une exclusion |
+| Corpus réel | Aucun (seulement synthétique) | 6 545+ vraies mains tournoi d'Olivier |
+| ICP | Grinder sérieux / récréatif avancé cash | Grinder MTT régulier → joueur de tournois du dimanche/séries → récréatif occasionnel → pro MTT → coach (hors scope) |
+| Détecteurs | Core 8 (cash) | Core 8 inchangés + pilote push/fold (MTT) |
+| Pricing / North Star / canaux / nom de marque | — | **Inchangés** (§3) |
+
+Ce qui ne change **pas** avec le pivot : la structure du check-up en 10
+écrans, la règle des 2 ressources max, le refus du score composite affiché,
+la séparation déterministe/LLM, le bootstrap, le pricing testé en séquence,
+le canal ClubPoker (reciblé sur son contenu, pas changé de plateforme).
+
+## 6. Hors scope explicite (avant le prochain J90, ≈28/02/2027)
+
+Application mobile native, communauté, solveur, chatbot généraliste,
+marketplace de coaching/staking, tableau de bord concurrent de
+PokerTracker/Hand2Note, langues autres que FR/EN avant preuve du funnel,
+partenariats complexes, publicité payante, démarchage Discord à froid,
+mode "auto-diagnostic sans historique de mains" — **et depuis le 01/12** :
+Mystery KO, Expresso, Payback et cash game (différés, pas abandonnés).
+
+## 7. Roadmap (calendrier réécrit, à partir du 07/12/2026)
+
+Remplace le calendrier daté du Playbook v28 (24/08→22/11), devenu caduc :
+aucune étape commerciale réelle n'a eu lieu alors que les seuils de
+recrutement/paiement étaient censés être franchis. Repart de zéro côté
+utilisateurs, hérite de l'avance réelle côté moteur. Détail complet des 12
+semaines (livrables, seuils go/no-go) dans `poker-os-business-plan-revue.md`
+§10. Prérequis non négociable avant la semaine 3 : l'ajustement ICM de
+l'équité doit être livré et validé sur le corpus réel.
+
+## 8. Risques ouverts / prochaines étapes
+
+- **Bloquant** : coder et valider l'ajustement ICM/bounty de l'équité
+  (`equity.py` le dit explicitement : ce n'est pas encore fait). Aucun
+  check-up push/fold ne part à un vrai joueur avant.
+  - Formule de Priority Score (0,30×Impact + 0,25×Frequency +
+  0,25×Confidence + 0,15×Trainability − 0,05×Effort) et seuils de confiance
+  par détecteur : **hypothèses v0.1**, à recalibrer sur cohorte réelle — ne
+  pas les retraiter comme validées.
+- Règle D.7 (écart statistiquement ET pratiquement significatif) : pas
+  encore codée — un détecteur peut devenir la priorité affichée en ayant
+  assez de volume, sans confirmation que l'écart est significatif.
+- Adaptateurs PokerStars et GGPoker jamais validés sur un vrai export en
+  masse.
+- Resource Graph à réviser pour le contenu MTT-spécifique (bulle, ICM,
+  ajustements table finale) — pas encore chiffré.
+- Statut juridique/société toujours à trancher (pas de société enregistrée
+  à ce jour).
+- Réécriture du post ClubPoker (vocabulaire ICM/bulle/FT, section Tournois)
+  — prochaine étape immédiate côté recrutement.
+
+## 9. Où vivent les choses
+
+- **Ce dépôt** (`Poker OS - InMovement V2`, privé, GitHub `obinisti/poker-os-inmovement-v2`)
+  — fil technique : code (`fixed_code/`), ce document de vision, la revue
+  business du pivot (`poker-os-business-plan-revue.md`), l'archive des
+  context-packs pré-pivot (`docs/context-packs/`).
+- **`OUTPUTS/Poker Improvement System/`** (OneDrive, hors de ce dépôt) —
+  historique complet : `Poker_GTM_90_Day_Playbook_v28.docx` (document de
+  référence pré-pivot, versions `_old/v3` à `v27`), `site/` (pages publiques
+  `inmovmt.com`), `clubpoker_post_draft.md` (contient un détail
+  biographique identifiant — ne pas diffuser tel quel), `cohort_tracker.xlsx`,
+  `resource_graph.xlsx`, `code/` (version pré-pivot du moteur, antérieure
+  aux correctifs de `fixed_code/`).
+- **Fil business** (conversation séparée, cf. en-tête de
+  `poker-os-business-plan-revue.md`) — revue GTM, cibles clients, stratégie
+  commerciale ; distinct de ce fil technique.
+
+## 10. Comment maintenir ce document
+
+Mettre à jour ce fichier dès qu'une décision verrouille ou remplace
+explicitement quelque chose (comme le pivot du 01/12 a remplacé le scope
+lock cash du 17/08) — pas seulement ajouter en fin de fichier. Si une
+section devient trop longue ou trop datée, l'archiver dans
+`docs/context-packs/` (à la façon des 4 packs du 13/09/2026) plutôt que de
+la supprimer. Toujours sourcer les chiffres ; signaler explicitement une
+hypothèse non validée (ex. "v0.1", "synthétique") plutôt que de la
+présenter comme un fait.
