@@ -3,6 +3,8 @@
 
 *Créé le 01/12/2026, suite à la décision d'Olivier de séparer le travail en deux fils : technique (Claude Code, sur son Mac) et business (ce fil). Synthétise la revue du business plan, des cibles clients, et de la stratégie marketing/commerciale existants — distinct du doc de suivi technique (`claude/poker-os-synthese-et-suivi.md`).*
 
+**⚠️ Note du fil technique (01/12/2026, même jour) :** le §6 ci-dessous ("MTT standard en premier", Mystery KO différé) a été **rouvert et inversé** côté technique, suite à l'examen du vrai historique Winamax d'Olivier (presque tout son volume réel de mars 2026 est en formats bounty/Mystery KO — CYGNUS/Space KO, KO Battles, Thunder Mystery — pas en MTT standard sans bounty). Détail et raisonnement complet dans `VISION.md` §5bis de ce même dépôt. Ce fil business devra reconcilier ses propres sections dépendantes (ICP §7, éventuellement le calendrier §10) avec ce changement.
+
 ## 1. Constat n°1 — le plan GTM n'a jamais été exécuté dans la réalité
 
 Le `Poker_GTM_90_Day_Playbook_v28.docx` est un document très rigoureux (506 paragraphes, 44 tableaux, un journal de décisions daté sur plusieurs mois) : thèse de positionnement, ICP détaillé, calendrier de 12 semaines avec seuils go/no-go datés (24/08 → J90 ≈ 22/11), budget, grille de décision Accelerate/Iterate/Pivot/Stop.

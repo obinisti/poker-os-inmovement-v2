@@ -67,9 +67,17 @@ doit partir de ce qui a changé depuis, pas de zéro.
   les téléchargements, le temps passé, ou le volume de mains.
 - Nom de marque : **InMovement** (`inmovmt.com`), après deux tentatives
   abandonnées (Momentum, NextEdge — collisions de marque/domaine).
-- MTT standard (freezeout/rebuy, sans bounty) prioritaire au lancement ;
-  Mystery KO (ICM+bounty), Expresso (ICM hyper-court) et Payback différés,
-  pas abandonnés (décision du 01/12/2026, §6 de la revue business).
+- ~~MTT standard (freezeout/rebuy, sans bounty) prioritaire au lancement ;
+  Mystery KO (ICM+bounty), Expresso (ICM hyper-court) et Payback différés~~
+  **Décision remplacée le 01/12/2026 (fil technique), cf. §5bis** : l'examen
+  du vrai historique Winamax d'Olivier (site, "Historique des tournois")
+  montre que l'écrasante majorité de son volume réel est en formats
+  bounty/Mystery KO (CYGNUS/Space KO, KO Battles, Thunder Mystery, Mystery
+  KO) — pas en MTT standard sans bounty. Olivier a tranché : **le bounty
+  (Mystery KO/Space KO) devient prioritaire pour l'ICM**, pas différé,
+  parce que c'est ce qu'il joue réellement et que c'est sur ce corpus qu'on
+  pourra tester. Expresso et Payback restent différés (aucune donnée
+  n'indique le contraire pour l'instant).
 
 **Produit**
 - Check-up en 10 écrans à structure fixe (complet → snapshot → priorité #1
@@ -158,14 +166,45 @@ Ce qui ne change **pas** avec le pivot : la structure du check-up en 10
 la séparation déterministe/LLM, le bootstrap, le pricing testé en séquence,
 le canal ClubPoker (reciblé sur son contenu, pas changé de plateforme).
 
+## 5bis. Deuxième renversement (01/12/2026, même jour) : bounty/Mystery KO prioritaire, pas différé
+
+En cherchant un fichier réel pour calibrer l'ICM (§8), l'examen du vrai
+historique de tournois d'Olivier sur le site Winamax ("Historique des
+tournois", puis le détail public d'un tournoi, ex. `CYGNUS #1053273787`) a
+montré que son volume réel de mars 2026 est **presque entièrement en
+formats bounty à prime mystère** : CYGNUS (= "Space KO" — à l'élimination,
+le token adverse est converti en un prix aléatoire, partagé moitié/moitié
+entre l'éliminateur et son propre token), KO Battles, Thunder Mystery,
+Mystery KO. Un seul tournoi de la période ("AFTER FOOT") n'a pas ce
+nom/format a priori.
+
+Ce constat contredit directement la décision du §6 ci-dessus ("MTT standard
+sans bounty prioritaire, Mystery KO différé") : si quasiment tout le corpus
+réel d'Olivier est bounty, construire d'abord l'ICM "pur" sans bounty
+produirait un outil qu'on ne peut valider sur aucune de ses vraies mains.
+
+**Olivier a tranché (01/12/2026) : on rouvre cette décision.** Le bounty
+(Mystery KO/Space KO) devient la priorité pour l'ajustement ICM, à la place
+du MTT standard sans bounty. Expresso et Payback restent différés (aucun
+signal pour l'instant qu'il y joue significativement).
+
+Conséquence technique directe (cf. §8, risques ouverts) : l'ajustement ICM
+ne suffira pas seul. Il faut aussi modéliser le mécanisme spécifique de
+prime mystère (token → prix aléatoire → partage 50/50) — **pas la variante
+"bounty fixe" plus simple qu'on trouve dans la littérature ICM+KO standard**.
+La distribution exacte des prix mystère n'est pas publique/connue à ce
+stade (cf. §8) : ne pas l'inventer.
+
 ## 6. Hors scope explicite (avant le prochain J90, ≈28/02/2027)
 
 Application mobile native, communauté, solveur, chatbot généraliste,
 marketplace de coaching/staking, tableau de bord concurrent de
 PokerTracker/Hand2Note, langues autres que FR/EN avant preuve du funnel,
 partenariats complexes, publicité payante, démarchage Discord à froid,
-mode "auto-diagnostic sans historique de mains" — **et depuis le 01/12** :
-Mystery KO, Expresso, Payback et cash game (différés, pas abandonnés).
+mode "auto-diagnostic sans historique de mains", Expresso et Payback
+(différés — inchangé). **Depuis le 01/12, ne sont plus hors scope** : MTT
+standard sans bounty (reste utile, juste plus la priorité n°1) et
+Mystery KO/Space KO (désormais prioritaire, cf. §5bis).
 
 ## 7. Roadmap (calendrier réécrit, à partir du 07/12/2026)
 
@@ -186,14 +225,24 @@ l'équité doit être livré et validé sur le corpus réel.
     11 tests (`tests/test_icm.py`), dont plusieurs dérivés et vérifiés à la
     main (pas de chiffre recopié d'une source externe). Prend en entrée des
     stacks + une structure de gains déjà extraits — ne lit aucun fichier.
-  - **Pas fait** : lire le nombre de joueurs restants / leurs stacks / la
-    structure de gains depuis un vrai fichier Winamax. Confirmé le
-    01/12/2026 (Olivier) : Winamax fournit un fichier de synthèse de
-    tournoi séparé des hand histories, avec cette information — mais aucun
-    exemple réel n'est disponible pour l'instant pour écrire le parseur
-    (même exigence que pour `room_winamax.py` : durci sur un vrai fichier,
-    jamais deviné). À faire dès qu'un exemple réel est trouvé (dans le
-    client Winamax : Compte / Historique des parties, ou export RGPD).
+  - **En cours** : export réel demandé par Olivier sur le site Winamax
+    (Compte → historique, fenêtre 1 mois max) pour mars 2026 — en attente
+    de réception (traitement différé côté Winamax, pas instantané). Le
+    dossier public d'un tournoi de cette période (`CYGNUS #1053273787`,
+    26/02/2026) donne déjà, lui, un exemple réel de structure de gains et
+    de taille de champ (3 265 inscriptions, 683 re-entries, prizepool
+    13 970,63€, classement complet) — mais c'est un format bounty
+    (Space KO), pas un fichier de synthèse "hand-level" ; utile pour
+    valider `icm.py` sur un vrai payout réel, pas suffisant seul pour
+    relier une main précise à l'état du champ à ce moment-là.
+  - **Nouveau, bloquant pour le bounty (§5bis)** : la distribution exacte
+    des "prix mystère" Space KO/Mystery KO (quand un token est converti en
+    prix aléatoire à l'élimination) n'est pas connue — ni devinée, ni
+    cherchée à ce stade. Sans elle, impossible de calculer une vraie EV de
+    prime, seulement l'ICM sur la partie "prizepool" classique. À chercher
+    dans la documentation publique Winamax (règles du format) avant de
+    coder quoi que ce soit dessus — même discipline que pour les adaptateurs
+    de salle (jamais un chiffre inventé).
   - **Pas fait non plus** : relier `icm.py` à `pushfold.py`/`equity.py` pour
     produire une vraie décision d'EV push/fold (nécessite aussi une range
     de call réaliste par profondeur de stack — chantier distinct, non
