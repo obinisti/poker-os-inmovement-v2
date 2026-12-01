@@ -235,14 +235,23 @@ l'équité doit être livré et validé sur le corpus réel.
     (Space KO), pas un fichier de synthèse "hand-level" ; utile pour
     valider `icm.py` sur un vrai payout réel, pas suffisant seul pour
     relier une main précise à l'état du champ à ce moment-là.
-  - **Nouveau, bloquant pour le bounty (§5bis)** : la distribution exacte
-    des "prix mystère" Space KO/Mystery KO (quand un token est converti en
-    prix aléatoire à l'élimination) n'est pas connue — ni devinée, ni
-    cherchée à ce stade. Sans elle, impossible de calculer une vraie EV de
-    prime, seulement l'ICM sur la partie "prizepool" classique. À chercher
-    dans la documentation publique Winamax (règles du format) avant de
-    coder quoi que ce soit dessus — même discipline que pour les adaptateurs
-    de salle (jamais un chiffre inventé).
+  - **Fait (01/12/2026)** : `mystery_bounty.py` — table de distribution du
+    multiplicateur de prime mystère Space KO (sourcée du guide PokerFuse,
+    **source secondaire, pas la doc officielle Winamax** — somme à 100%,
+    espérance exactement 1x, vérifié par calcul en test, pas juste recopié) ;
+    `expected_elimination_payout()` (EV cash immédiat + ajout au token
+    propre) ; prime de départ estimée à 50% du buy-in total, dérivée d'UN
+    exemple réel (`CYGNUS #1053273787`, 26/02/2026 : 2,00€ stake + 0,50€
+    rake + 2,50€ primes = 5,00€, cohérent avec le "Buy In: 5€" listé) — à
+    confirmer sur un second exemple avant de généraliser. 8 tests
+    (`tests/test_mystery_bounty.py`).
+  - **Toujours pas résolu** : ce que devient le token d'un joueur qui
+    survit jusqu'au bout sans être éliminé (le vainqueur, par exemple) —
+    aucune source lue ne le dit. La dynamique multi-éliminations sur tout
+    un tournoi n'est pas simulée (seule l'EV d'UNE élimination l'est). Ni
+    `icm.py` ni `mystery_bounty.py` ne sont encore reliés à une vraie main
+    ou un vrai état de tournoi — toujours en attente du fichier d'export
+    Winamax (en cours, mars 2026, cf. ci-dessus).
   - **Pas fait non plus** : relier `icm.py` à `pushfold.py`/`equity.py` pour
     produire une vraie décision d'EV push/fold (nécessite aussi une range
     de call réaliste par profondeur de stack — chantier distinct, non
