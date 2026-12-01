@@ -19,6 +19,15 @@ Deux implémentations, choisies automatiquement selon la taille du champ :
   (milieu de tournoi). Résultat approximatif, à documenter comme tel partout
   où il est utilisé -- même principe de transparence que equity.py : jamais
   présenté comme un calcul exact.
+  **Limite de performance connue, pas corrigée** (constatée 01/12/2026 en
+  testant sur un vrai tournoi Winamax à 8 173 entrées, cf. tests/fixtures.py)
+  : chaque essai retire un joueur à la fois d'une liste Python (coût O(n)),
+  répété n fois par essai -> coût total O(n² x trials). Pour n~200 et
+  trials~4000 c'est rapide (<1s) ; pour n dans les milliers (taille réelle
+  d'un champ de MTT Winamax en début de tournoi), ce serait beaucoup trop
+  lent en l'état -- à revoir (ex. structure de données type arbre de
+  Fenwick/segment tree pour un tirage pondéré en O(log n)) avant d'appeler
+  ce module sur un champ de cette taille.
 - `icm_equity` : choisit automatiquement entre les deux selon la taille du
   champ (seuil `EXACT_MAX_PLAYERS`), et renvoie aussi `is_exact` pour que
   l'appelant puisse l'afficher honnêtement au joueur.

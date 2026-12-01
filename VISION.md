@@ -284,6 +284,25 @@ l'équité doit être livré et validé sur le corpus réel.
     double de cette somme — hypothèse plausible mais non vérifiée que
     l'autre moitié correspond à l'agrégat de la colonne "Bounty" sur les
     539 entrées (nous n'en avons que ~387 sur 539).
+  - **Fait (01/12/2026)** : second exemple réel Space KO ajouté,
+    `#120 - W SERIES - SPACE KO - 5 MAX #1081708602` (807 places payées sur
+    8 173 entrées, collé par Olivier). Deux apports :
+    - **Confirme sur un 2e exemple indépendant** (buy-in différent : 10€
+      vs 5€ pour CYGNUS) que la prime de départ Space KO = 50% du buy-in
+      total (5,00/10,00 = 50%, comme 2,50/5,00 pour CYGNUS) —
+      `mystery_bounty.py` n'affirme donc plus ce ratio sur un seul cas.
+    - **Infirme une hypothèse** : contrairement à AFTER FOOT, la somme des
+      gains payés ici (25 449,00€, vérifié par calcul) n'est PAS la moitié
+      du "Prizepool" affiché (81 402,90€) — la relation Gains/Prizepool
+      observée sur AFTER FOOT ne se généralise donc pas à ce tournoi ; ne
+      pas la réutiliser ailleurs sans revérifier à chaque fois.
+    - **Limite de performance découverte en testant à cette échelle** :
+      `icm_equity_monte_carlo` coûte O(n² × trials) (retrait d'un joueur
+      d'une liste Python à chaque étape de chaque essai) — praticable pour
+      n~200 mais beaucoup trop lent pour n dans les milliers (la taille
+      réelle d'un champ de MTT en début de tournoi). Documenté comme
+      limitation connue dans `icm.py`, **pas corrigée** — à revoir avant
+      d'utiliser ce module sur un champ de plusieurs milliers de joueurs.
   - **Toujours pas résolu** : ce que devient le token d'un joueur Space KO
     qui survit jusqu'au bout sans être éliminé (le vainqueur, par exemple)
     — aucune source lue ne le dit. La dynamique multi-éliminations sur tout

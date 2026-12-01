@@ -31,14 +31,14 @@ SOURCE ET LIMITES -- à lire avant d'utiliser ce module :
   Winamax** -- c'est une source tierce (secondaire), explicitement signalée
   comme telle. Si Winamax publie un jour sa propre table officielle, la
   remplacer et mettre à jour cette note.
-- `STARTING_BOUNTY_FRACTION_OF_BUYIN` (0.5) est, lui, dérivé d'un exemple
-  RÉEL Winamax : la page publique du tournoi `CYGNUS #1053273787`
-  (26/02/2026) affiche Buy-in 2,00€ + Rake 0,50€ + Primes 2,50€ = 5,00€
-  total -- qui correspond exactement au "Buy In : 5€" listé dans
-  l'historique des tournois d'Olivier. 2,50 / 5,00 = 50%. **Confirmé sur un
-  seul exemple réel** (un CYGNUS à 5€) -- pas vérifié sur d'autres paliers
-  de buy-in ni d'autres formats (Thunder Mystery, KO Battles...). Ne pas
-  généraliser sans un second exemple réel.
+- `STARTING_BOUNTY_FRACTION_OF_BUYIN` (0.5) est, lui, dérivé de DEUX
+  exemples RÉELS Winamax, à deux paliers de buy-in différents :
+  `CYGNUS #1053273787` (26/02/2026, Buy-in 2,00€ + Rake 0,50€ +
+  Primes 2,50€ = 5,00€, soit 2,50/5,00 = 50%) et `#120 - W SERIES -
+  SPACE KO - 5 MAX #1081708602` (08/04/2026, Buy-in 4,00€ + Rake 1,00€ +
+  Primes 5,00€ = 10,00€, soit 5,00/10,00 = 50%). Le ratio de 50% est donc
+  confirmé sur 2 tournois Space KO indépendants, pas seulement 1 -- toujours
+  pas vérifié sur d'autres formats (Thunder Mystery, KO Battles...).
 - Propriété utile, vérifiée par calcul (cf. tests) : l'espérance du
   multiplicateur vaut exactement 1x (le PokerFuse guide l'affirme aussi :
   "the multipliers average out to exactly 1x, so a bounty is worth its face

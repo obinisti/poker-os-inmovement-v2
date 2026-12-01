@@ -6,7 +6,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from icm import icm_equity, icm_equity_exact, icm_equity_monte_carlo
-from fixtures import AFTERFOOT_1071499280_GAINS_BY_PLACE
+from fixtures import (
+    AFTERFOOT_1071499280_GAINS_BY_PLACE,
+    WSERIES_1081708602_TOTAL_ENTRIES,
+    wseries_1081708602_gains_by_place,
+)
 
 
 class RealPayoutCurveTests(unittest.TestCase):
@@ -40,6 +44,34 @@ class RealPayoutCurveTests(unittest.TestCase):
         eq, is_exact = icm_equity(stacks, payouts, trials=20000, rng=random.Random(99))
         self.assertFalse(is_exact)  # 70 > EXACT_MAX_PLAYERS -> Monte Carlo
         self.assertAlmostEqual(sum(eq.values()), sum(payouts), delta=2.0)
+        self.assertTrue(all(v >= 0 for v in eq.values()))
+
+    def test_fixture_wseries_reconstruction_matches_place_count_and_sum(self):
+        # Garde-fou de la reconstruction par paliers (cf. fixtures.py) :
+        # 807 places payées, somme vérifiée par calcul.
+        gains = wseries_1081708602_gains_by_place()
+        self.assertEqual(len(gains), 807)
+        self.assertAlmostEqual(sum(gains), 25449.00, places=2)
+
+    def test_monte_carlo_icm_on_wseries_massive_real_field(self):
+        # Champ bien plus grand que AFTER FOOT (8 173 entrées au total pour
+        # ce tournoi, 807 places payées) -- vérifie qu'icm.py tient la route
+        # sur un vrai barème de gains à longue traîne, pas seulement sur un
+        # champ de quelques dizaines de joueurs. Volontairement limité à
+        # 200 joueurs restants simulés (pas les 8 173 réels) : le coût de
+        # `icm_equity_monte_carlo` est O(n^2 x trials), et 8 173^2 serait
+        # beaucoup trop lent pour un test -- cf. limitation connue, non
+        # corrigée ici (pas l'objet de ce test).
+        payouts = wseries_1081708602_gains_by_place()
+        n_players = 200  # < 807 places payées : seules les 200 premières
+                          # places peuvent être atteintes avec ce nombre de
+                          # joueurs -- l'équité totale distribuée est donc
+                          # plafonnée à la somme de CES places-là, pas des
+                          # 807 (vérifié ci-dessous, pas une approximation).
+        stacks = {f"p{i}": 500 + (i * 977) % 50000 for i in range(n_players)}
+        eq, is_exact = icm_equity(stacks, payouts, trials=4000, rng=random.Random(2026))
+        self.assertFalse(is_exact)
+        self.assertAlmostEqual(sum(eq.values()), sum(payouts[:n_players]), delta=150.0)
         self.assertTrue(all(v >= 0 for v in eq.values()))
 
 
