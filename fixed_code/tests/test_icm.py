@@ -6,6 +6,41 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from icm import icm_equity, icm_equity_exact, icm_equity_monte_carlo
+from fixtures import AFTERFOOT_1071499280_GAINS_BY_PLACE
+
+
+class RealPayoutCurveTests(unittest.TestCase):
+    """Utilise le vrai barème de gains d'AFTER FOOT #1071499280 (Winamax,
+    cf. fixtures.py) -- pas pour vérifier un chiffre d'équité ICM connu
+    (aucune source externe ne le publie), mais pour s'assurer qu'icm.py se
+    comporte raisonnablement sur une vraie structure de paiement longue et
+    irrégulière, pas seulement sur des exemples jouets à 2-3 joueurs."""
+
+    def test_fixture_sum_matches_what_was_verified_by_hand(self):
+        # Garde-fou : si quelqu'un modifie la fixture par erreur, ce test
+        # casse avant les tests qui en dépendent.
+        self.assertAlmostEqual(sum(AFTERFOOT_1071499280_GAINS_BY_PLACE), 416.70, places=2)
+
+    def test_exact_icm_on_subset_of_real_payouts(self):
+        payouts = AFTERFOOT_1071499280_GAINS_BY_PLACE[:8]  # <=15 joueurs -> chemin exact
+        stacks = [20000, 15000, 12000, 9000, 7000, 5000, 3000, 1000]
+        eq = icm_equity_exact(stacks, payouts)
+        self.assertAlmostEqual(sum(eq), sum(payouts), places=6)
+        # Monotonie attendue : plus de jetons -> au moins autant d'équité.
+        for bigger, smaller in zip(eq, eq[1:]):
+            self.assertGreaterEqual(bigger, smaller)
+
+    def test_monte_carlo_icm_on_full_real_payout_curve(self):
+        payouts = AFTERFOOT_1071499280_GAINS_BY_PLACE  # 58 places payées
+        n_players = 70  # > 58 : certains joueurs restants n'ont droit à rien
+        # Stacks synthétiques (pas réels -- on n'a pas les stacks exacts de
+        # ce champ à un instant donné), juste assez variés pour exercer le
+        # calcul sur une structure réaliste.
+        stacks = {f"p{i}": 1000 + i * 437 for i in range(n_players)}
+        eq, is_exact = icm_equity(stacks, payouts, trials=20000, rng=random.Random(99))
+        self.assertFalse(is_exact)  # 70 > EXACT_MAX_PLAYERS -> Monte Carlo
+        self.assertAlmostEqual(sum(eq.values()), sum(payouts), delta=2.0)
+        self.assertTrue(all(v >= 0 for v in eq.values()))
 
 
 class ExactIcmTests(unittest.TestCase):

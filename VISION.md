@@ -245,13 +245,55 @@ l'équité doit être livré et validé sur le corpus réel.
     rake + 2,50€ primes = 5,00€, cohérent avec le "Buy In: 5€" listé) — à
     confirmer sur un second exemple avant de généraliser. 8 tests
     (`tests/test_mystery_bounty.py`).
-  - **Toujours pas résolu** : ce que devient le token d'un joueur qui
-    survit jusqu'au bout sans être éliminé (le vainqueur, par exemple) —
-    aucune source lue ne le dit. La dynamique multi-éliminations sur tout
-    un tournoi n'est pas simulée (seule l'EV d'UNE élimination l'est). Ni
-    `icm.py` ni `mystery_bounty.py` ne sont encore reliés à une vraie main
-    ou un vrai état de tournoi — toujours en attente du fichier d'export
-    Winamax (en cours, mars 2026, cf. ci-dessus).
+  - **Découverte (01/12/2026)** : il existe RÉELLEMENT deux mécaniques
+    bounty distinctes sur Winamax, confirmées chacune par sa propre
+    description officielle sur sa page de tournoi :
+    - **Knockout Progressif** (ex. `AFTER FOOT #1071499280`, 31/03/2026) —
+      déterministe, sans aléa : "vous remportez la moitié de sa prime, le
+      reste est ajouté à votre prime personnelle". Modélisé maintenant dans
+      `progressive_ko.py` (4 tests). La prime de départ est affichée
+      directement par Winamax (ex. 0,90€ ici) — pas besoin de l'estimer.
+    - **Space KO** (ex. `CYGNUS #1053273787`) — avec tirage aléatoire.
+      Reste modélisé par `mystery_bounty.py`, dont le docstring précise
+      maintenant explicitement qu'il NE s'applique PAS au Knockout
+      Progressif.
+    Ne pas supposer qu'un tournoi bounty est l'un ou l'autre sans avoir vu
+    sa description officielle — AFTER FOOT, qu'on pensait être le seul
+    tournoi "sans bounty" d'Olivier (cf. §5bis), s'est révélé être un
+    Knockout Progressif via l'inspection du vrai flux de mains du replayer
+    Winamax (voir ci-dessous).
+  - **Fait (01/12/2026), via le lien replayer Winamax qu'Olivier a
+    partagé** : en reconstruisant l'URL réelle derrière le replayer JS
+    (`https://poker-assets.winamax.fr/replayer/hand/{sharding}/{token}`,
+    trouvée en lisant le bundle JS du client), on obtient 24 vraies mains
+    consécutives de la table d'Olivier dans AFTER FOOT (niveaux 10 à 16),
+    avec cartes de Hero, stacks par siège ET un champ `BOUNTY` par joueur à
+    chaque main — confirmation directe que le "token" existe bien dans les
+    données réelles. Format JSON interne du replayer, PAS le format texte
+    `HandId:` attendu par `room_winamax.py` — utile pour comprendre la
+    mécanique bounty en situation réelle, pas (encore) branché sur le
+    pipeline de parsing existant.
+  - **Fait (01/12/2026)** : barème de gains réel complet d'AFTER FOOT
+    #1071499280 (58 places payées sur 539 entrées, collé par Olivier depuis
+    la page publique du tournoi) ajouté comme fixture
+    (`tests/fixtures.py`) et utilisé pour vérifier qu'`icm.py` se comporte
+    raisonnablement sur une vraie structure de paiement longue et
+    irrégulière (pas seulement des exemples jouets à 2-3 joueurs) — somme
+    vérifiée par calcul (416,70€). **Point non élucidé, à ne pas présenter
+    comme résolu** : la page affiche "Prizepool : 833,40€", exactement le
+    double de cette somme — hypothèse plausible mais non vérifiée que
+    l'autre moitié correspond à l'agrégat de la colonne "Bounty" sur les
+    539 entrées (nous n'en avons que ~387 sur 539).
+  - **Toujours pas résolu** : ce que devient le token d'un joueur Space KO
+    qui survit jusqu'au bout sans être éliminé (le vainqueur, par exemple)
+    — aucune source lue ne le dit. La dynamique multi-éliminations sur tout
+    un tournoi n'est pas simulée (seule l'EV d'UNE élimination l'est, pour
+    les deux mécaniques). Aucun des trois modules (`icm.py`,
+    `mystery_bounty.py`, `progressive_ko.py`) n'est encore relié à une
+    vraie main pour produire une décision push/fold complète — toujours en
+    attente du fichier d'export Winamax au format texte (en cours, mars
+    2026, cf. ci-dessus) pour le parsing en masse, même si le replayer a
+    déjà donné un aperçu réel de la mécanique bounty en attendant.
   - **Pas fait non plus** : relier `icm.py` à `pushfold.py`/`equity.py` pour
     produire une vraie décision d'EV push/fold (nécessite aussi une range
     de call réaliste par profondeur de stack — chantier distinct, non

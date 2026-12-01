@@ -1,7 +1,16 @@
 """
-Mécanique de prime mystère -- Winamax Space KO / Mystery KO -- ajout
-2026-12-01, suite à la décision du même jour de prioriser le bounty pour
-l'ajustement ICM (cf. VISION.md §5bis), plutôt que de le différer.
+Mécanique de prime mystère -- Winamax Space KO (et formats apparentés à
+tirage aléatoire comme Mystery KO) -- ajout 2026-12-01, suite à la décision
+du même jour de prioriser le bounty pour l'ajustement ICM (cf. VISION.md
+§5bis), plutôt que de le différer.
+
+**Ne couvre PAS le "Knockout Progressif" standard** (ex. tournoi réel
+`AFTER FOOT #1071499280`) -- ce format, confirmé différent par sa propre
+description officielle ("vous remportez la moitié de sa prime, le reste
+est ajouté à votre prime personnelle", SANS tirage aléatoire), est modélisé
+à part dans `progressive_ko.py`. Les deux mécaniques existent réellement et
+séparément sur Winamax -- ne pas supposer qu'un tournoi bounty est forcément
+l'une ou l'autre sans l'avoir vérifié sur sa page de description.
 
 Mécanique (confirmée par un article Winamax lui-même, cité par le guide
 PokerFuse ci-dessous) : à l'élimination d'un joueur, son token (= sa prime
