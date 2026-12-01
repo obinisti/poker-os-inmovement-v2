@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# 1) www.inmovmt.com -> inmovmt.com (en https)
+RewriteCond %{HTTP_HOST} ^www\.inmovmt\.com$ [NC]
+RewriteRule ^(.*)$ https://inmovmt.com/$1 [L,R=301]
+
+# 2) http -> https
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

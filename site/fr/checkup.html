@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Démarrer ton check-up — InMovement Poker</title>
+<meta name="description" content="Envoie tes hand histories et ton contexte pour ton Poker Improvement Check-up. Intake réel, analyse relue par un humain, lien privé par e-mail.">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0E13; --surface:#18171E; --surface-2:#211F29; --border:#2C2A35;
+    --text:#F3F1F7; --muted:#9A93AC; --signal:#8B6BFF; --signal-dim:rgba(139,107,255,0.15); --signal-foreground:#FFFFFF;
+    --radius:10px; --maxw:760px;
+    --font-display:'Poppins',sans-serif; --font-body:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.brand-word{font-family:var(--font-display);font-weight:700;letter-spacing:-0.3px;}
+  a{color:var(--signal);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .eyebrow{font-family:var(--font-mono);font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--signal);margin:0 0 14px;}
+  header.site{position:sticky;top:0;z-index:20;background:rgba(15,14,19,0.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;max-width:1080px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);}
+  .brand .mark{width:28px;height:28px;border-radius:6px;border:1px solid rgba(139,107,255,0.4);background:var(--signal-dim);display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;color:var(--signal);}
+  .brand-word{font-size:0.98rem;}
+  .langtoggle{display:inline-flex;align-items:center;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:3px;font-family:var(--font-mono);font-size:0.7rem;}
+  .langtoggle a{padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;}
+  .langtoggle a.active{background:var(--signal);color:var(--signal-foreground);}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:8px;font-weight:600;font-size:0.92rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--font-body);}
+  .btn-primary{background:var(--signal);color:var(--signal-foreground);}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border);}
+  .btn:disabled{opacity:0.5;cursor:not-allowed;}
+
+  .status-banner{background:var(--surface-2);border-bottom:1px solid var(--border);padding:12px 24px;text-align:center;}
+  .status-banner p{margin:0;font-family:var(--font-mono);font-size:0.78rem;letter-spacing:0.02em;color:var(--signal);}
+  .status-banner a{color:var(--text);text-decoration:underline;}
+
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--border);}
+  h1{font-size:2rem;line-height:1.2;margin:16px 0 18px;}
+  .hero p.sub{color:var(--muted);font-size:1.02rem;max-width:640px;margin:0;}
+
+  section.step{padding:44px 0;border-bottom:1px solid var(--border);}
+  section.step h2{font-size:1.35rem;margin:0 0 10px;}
+  section.step p.lead{color:var(--muted);margin:0 0 24px;max-width:640px;font-size:0.95rem;}
+  .step-tag{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.08em;color:var(--signal);text-transform:uppercase;margin:0 0 6px;}
+
+  .elig-option{display:block;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;background:var(--surface);cursor:pointer;}
+  .elig-option input{margin-right:10px;}
+  .elig-option strong{display:block;font-size:1rem;margin-bottom:4px;}
+  .elig-option span.hint{color:var(--muted);font-size:0.88rem;}
+  .elig-option:has(input:checked){border-color:var(--signal);background:var(--signal-dim);}
+
+  .field{margin-bottom:22px;}
+  .field label.field-label{display:block;font-size:0.92rem;font-family:var(--font-display);margin-bottom:6px;}
+  .field .hint{color:var(--muted);font-size:0.82rem;margin:2px 0 8px;}
+  .field select, .field input[type=text], .field input[type=email], .field textarea{
+    width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;
+    padding:11px 14px;color:var(--text);font-family:var(--font-body);font-size:0.92rem;
+  }
+  .field textarea{min-height:70px;resize:vertical;}
+  .checkbox-row, .radio-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .checkbox-row label, .radio-row label{display:inline-flex;align-items:center;gap:6px;font-size:0.9rem;color:var(--text);
+    border:1px solid var(--border);border-radius:8px;padding:8px 14px;background:var(--surface);cursor:pointer;}
+  .checkbox-row input:checked + span, .radio-row input:checked + span{color:var(--signal);}
+
+  .dropzone-field{border:1px dashed var(--border);border-radius:var(--radius);padding:30px 24px;background:var(--surface);margin-bottom:14px;}
+  .dropzone-field label{display:block;font-family:var(--font-display);font-size:0.95rem;margin-bottom:10px;}
+  .dropzone-field input[type=file]{width:100%;color:var(--muted);font-size:0.85rem;}
+  .dropzone-field .hint{color:var(--muted);font-size:0.82rem;margin-top:10px;}
+
+  .consent{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:20px 0;}
+  .consent input{margin-top:3px;}
+  .consent span{font-size:0.86rem;color:var(--muted);}
+
+  #hidden-until-eligible{display:none;}
+  #waitlist-block{display:none;}
+
+  .submit-row{padding:44px 0 64px;text-align:center;}
+  .submit-row small{display:block;margin-top:12px;color:var(--muted);font-size:0.82rem;}
+
+  footer{padding:36px 0 56px;color:var(--muted);font-size:0.85rem;border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap" style="max-width:1080px;">
+    <a class="brand" href="index.html"><span class="mark">▲</span><span class="brand-word">InMovement</span></a>
+    <span class="langtoggle"><a href="../checkup.html">en</a><a class="active" href="checkup.html">fr</a></span>
+  </div>
+</header>
+
+<div class="status-banner">
+  <p>✅ RÉEL — ce formulaire envoie tes données au vrai moteur Core 8. Un humain (moi) relit chaque rapport avant envoi. <a href="index.html#limits">Limites de la bêta</a></p>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Démarrer ton check-up</p>
+    <h1>Envoie tes mains, obtiens une priorité claire</h1>
+    <p class="sub">Ce formulaire remplace l'intake par e-mail : remplis-le une fois, joins tes hand histories, et tu es dans la file. Je continue à relire personnellement chaque rapport avant envoi — ce n'est pas instantané, mais ce n'est plus un échange par e-mail à construire de zéro.</p>
+  </div>
+</section>
+
+<form action="../intake.php" method="post" enctype="multipart/form-data" id="checkup-form">
+<input type="hidden" name="language" value="FR">
+
+<section class="step">
+  <div class="wrap">
+    <p class="step-tag">Étape 1</p>
+    <h2>Peux-tu fournir tes hand histories ?</h2>
+    <p class="lead">Un tracker payant n'est jamais requis. La plupart des salles permettent de récupérer ses propres hand histories nativement.</p>
+
+    <label class="elig-option">
+      <input type="radio" name="eligibility" value="yes" required onchange="onEligibilityChange()">
+      <strong>Oui, je sais où les trouver</strong>
+      <span class="hint">Continue ci-dessous.</span>
+    </label>
+    <label class="elig-option">
+      <input type="radio" name="eligibility" value="unsure" onchange="onEligibilityChange()">
+      <strong>Je ne sais pas si j'en ai</strong>
+      <span class="hint">Continue ci-dessous, et mentionne ta salle dans le champ notes — je t'indiquerai où les trouver.</span>
+    </label>
+    <label class="elig-option">
+      <input type="radio" name="eligibility" value="no" onchange="onEligibilityChange()">
+      <strong>Non, ma salle/app ne le permet pas</strong>
+      <span class="hint">Mieux vaut te mettre en liste d'attente que t'offrir une expérience dégradée.</span>
+    </label>
+
+    <div id="waitlist-block">
+      <p class="lead" style="margin-top:20px;">Pas de problème — rejoins la liste d'attente à la place, aucune hand history nécessaire pour l'instant :</p>
+      <a class="btn btn-ghost" href="mailto:hello@inmovmt.com?subject=Liste%20d'attente%20InMovement&body=Je%20n'ai%20pas%20encore%20de%20hand%20histories%20exploitables%2C%20mais%20je%20veux%20suivre%20le%20projet.">
+        Rejoindre la liste d'attente par e-mail
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="hidden-until-eligible">
+
+<section class="step">
+  <div class="wrap">
+    <p class="step-tag">Étape 2 · moins de 2 minutes</p>
+    <h2>Ton contexte de jeu</h2>
+    <p class="lead">Le scope de lancement est NLHE 6-max cash en ligne. MTT, Spin, PLO et live sont hors V1 pour l'instant.</p>
+
+    <div class="field">
+      <label class="field-label">Salle</label>
+      <p class="hint">Seules celles-ci sont supportées au lancement — les autres salles vont sur la liste d'attente ci-dessus.</p>
+      <select name="room" required>
+        <option value="">Choisir…</option>
+        <option value="winamax">Winamax</option>
+        <option value="pokerstars">PokerStars</option>
+        <option value="ggpoker">GGPoker / GGNetwork</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Ton pseudo exact dans le fichier de hand history</label>
+      <p class="hint">Sensible à la casse — c'est comme ça que le moteur retrouve ton siège dans chaque main.</p>
+      <input type="text" name="hero" required>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Prénom / nom d'affichage</label>
+      <p class="hint">Utilisé seulement pour personnaliser ton rapport — jamais publié.</p>
+      <input type="text" name="prenom" required>
+    </div>
+
+    <div class="field">
+      <label class="field-label">E-mail</label>
+      <p class="hint">Là où j'envoie le lien privé de ton rapport.</p>
+      <input type="email" name="email" required>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Stakes habituelles</label>
+      <select name="stakes">
+        <option value="NL2-NL10">NL2–NL10</option>
+        <option value="NL25-NL50">NL25–NL50</option>
+        <option value="NL100-NL200">NL100–NL200</option>
+        <option value="NL500+">NL500+</option>
+        <option value="Mixed">Mixed</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Expérience</label>
+      <select name="experience">
+        <option value="&lt;1 year">&lt;1 an</option>
+        <option value="1-3 years">1–3 ans</option>
+        <option value="3-5 years">3–5 ans</option>
+        <option value="5+ years">5 ans et plus</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Objectif principal</label>
+      <select name="goal">
+        <option value="Improve fundamentals">Améliorer les fondamentaux</option>
+        <option value="Move up stakes">Monter en stakes</option>
+        <option value="Increase win rate">Augmenter mon winrate</option>
+        <option value="Study more efficiently">Étudier plus efficacement</option>
+        <option value="Become more consistent">Devenir plus régulier</option>
+        <option value="Other">Autre</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Temps d'étude par semaine</label>
+      <p class="hint">Le check-up te propose une seule priorité et une action pour commencer.</p>
+      <select name="study_time">
+        <option value="&lt;1h">&lt;1h</option>
+        <option value="1-3h">1–3h</option>
+        <option value="3-5h">3–5h</option>
+        <option value="5h+">5h+</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Outils utilisés</label>
+      <div class="checkbox-row">
+        <label><input type="checkbox" name="tools[]" value="PokerTracker"><span>PokerTracker</span></label>
+        <label><input type="checkbox" name="tools[]" value="HM3"><span>HM3</span></label>
+        <label><input type="checkbox" name="tools[]" value="Hand2Note"><span>Hand2Note</span></label>
+        <label><input type="checkbox" name="tools[]" value="GTO Wizard"><span>GTO Wizard</span></label>
+        <label><input type="checkbox" name="tools[]" value="PioSolver"><span>PioSolver</span></label>
+        <label><input type="checkbox" name="tools[]" value="PokerCoaching"><span>PokerCoaching</span></label>
+        <label><input type="checkbox" name="tools[]" value="Run It Once"><span>Run It Once</span></label>
+        <label><input type="checkbox" name="tools[]" value="None"><span>Aucun</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Format d'étude préféré</label>
+      <div class="radio-row">
+        <label><input type="radio" name="study_format" value="Écrit"><span>Écrit</span></label>
+        <label><input type="radio" name="study_format" value="Vidéo"><span>Vidéo</span></label>
+        <label><input type="radio" name="study_format" value="Peu importe" checked><span>Peu importe</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Qu'est-ce qui déclenche une session d'étude pour toi ?</label>
+      <select name="study_trigger">
+        <option value="Bad session">Mauvaise session</option>
+        <option value="Interesting hand">Main intéressante</option>
+        <option value="Scheduled routine">Routine planifiée</option>
+        <option value="Coach or study group">Coach ou groupe d'étude</option>
+        <option value="Specific leak">Leak spécifique</option>
+        <option value="Random content">Contenu vu au hasard</option>
+        <option value="Other">Autre</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Selon TOI, quelle est ta plus grosse faiblesse actuellement ?</label>
+      <p class="hint">On compare ton ressenti à la priorité observée — souvent la partie la plus intéressante. Si tu n'es pas sûr·e d'avoir des hand histories, mentionne aussi ta salle ici.</p>
+      <textarea name="self_diagnosis" placeholder="ex. je pense que je bluffe trop souvent à la river"></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="step">
+  <div class="wrap">
+    <p class="step-tag">Étape 3</p>
+    <h2>Envoie tes mains</h2>
+    <p class="lead">Exports texte (.txt) depuis ta salle ou ton tracker. Plusieurs fichiers, c'est normal — un par session par exemple.</p>
+
+    <div class="dropzone-field">
+      <label for="hh_files">Fichiers de hand history</label>
+      <input type="file" id="hh_files" name="hh_files[]" multiple accept=".txt,.zip">
+      <p class="hint">Jusqu'à 25 Mo au total. Les exports zippés fonctionnent aussi.</p>
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" name="consent" required>
+      <span>J'accepte que mes historiques de mains et mes réponses au formulaire servent à préparer mon check-up. Ils sont conservés, avec le rapport, jusqu'à 90 jours après son envoi ou, si aucun rapport n'est envoyé, 90 jours après la demande ; l'historique de ressources associé à mon adresse email est alors supprimé aussi. Ces données ne servent pas à calibrer le moteur. Je peux demander leur suppression plus tôt en écrivant à hello@inmovmt.com.</span>
+    </label>
+  </div>
+</section>
+
+</div><!-- /hidden-until-eligible -->
+
+<div class="submit-row wrap">
+  <button type="submit" class="btn btn-primary">Envoyer ma demande de check-up</button>
+  <small>Relecture manuelle avant envoi — généralement quelques jours, pas instantané. Sans carte bancaire, sans engagement.</small>
+</div>
+
+</form>
+
+<footer>
+  <div class="wrap" style="max-width:1080px;">
+    <p><strong>InMovement — Personal Poker Improvement System.</strong> Pas sûr·e que ce formulaire soit pour toi ? Regarde <a href="index.html">ce qui est réellement en ligne</a> ou <a href="vision.html">la direction du produit</a>.</p>
+  </div>
+</footer>
+
+<script>
+function onEligibilityChange(){
+  var val = document.querySelector('input[name="eligibility"]:checked').value;
+  var hidden = document.getElementById('hidden-until-eligible');
+  var waitlist = document.getElementById('waitlist-block');
+  if (val === 'no') {
+    hidden.style.display = 'none';
+    waitlist.style.display = 'block';
+  } else {
+    hidden.style.display = 'block';
+    waitlist.style.display = 'none';
+  }
+}
+</script>
+
+</body>
+</html>

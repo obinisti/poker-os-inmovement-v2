@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ton Poker Check-up — Exemple</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+  :root{
+    --bg:#0F0E13; --surface:#18171E; --surface-2:#211F29; --border:#2C2A35;
+    --text:#F3F1F7; --muted:#9A93AC; --signal:#8B6BFF; --signal-dim:rgba(139,107,255,0.15); --signal-foreground:#FFFFFF;
+    --radius:10px; --maxw:760px;
+    --font-display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --font-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.65;}
+  h2,.brand-word{font-family:var(--font-display);font-weight:700;letter-spacing:-0.3px;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  header{padding:24px 0;border-bottom:1px solid var(--border);background:var(--surface);}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .brand{font-weight:700;color:var(--text);display:flex;align-items:center;gap:9px;}
+  .brand .mark{width:24px;height:24px;border-radius:6px;border:1px solid rgba(139,107,255,0.4);background:var(--signal-dim);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:var(--signal);}
+  .brand .tagline{font-family:var(--font-mono);font-size:0.63rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--border);padding-left:9px;margin-left:2px;}
+  @media (max-width:560px){ .brand .tagline{display:none;} }
+  .confidential{font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);border:1px solid var(--border);padding:4px 10px;border-radius:6px;}
+  .screen{padding:40px 0;border-bottom:1px solid var(--border);}
+  .screen:last-of-type{border-bottom:none;}
+  .screen .kicker{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;color:var(--signal);margin-bottom:10px;}
+  .screen h2{margin:0 0 16px;font-size:1.4rem;}
+  .screen p{color:var(--muted);}
+  .priority-box{
+    background:var(--surface);border:1px solid rgba(139,107,255,0.4);border-radius:var(--radius);
+    padding:28px 30px;
+  }
+  .priority-box h2{color:var(--text);font-size:1.6rem;margin:0 0 10px;}
+  .priority-box p{color:var(--muted);}
+  table.factors{width:100%;border-collapse:collapse;margin-top:10px;}
+  table.factors td{padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted);}
+  table.factors td.k{color:var(--text);font-weight:600;width:160px;font-family:var(--font-mono);font-size:0.85rem;}
+  ul.evidence{padding-left:0;color:var(--muted);list-style:none;}
+  ul.evidence li{margin-bottom:8px;padding-left:22px;position:relative;}
+  ul.evidence li::before{content:"–";position:absolute;left:0;color:var(--signal);font-weight:700;}
+  .resource{
+    background:var(--surface);border:1px solid var(--border);border-radius:8px;
+    padding:14px 16px;margin-bottom:10px;
+  }
+  .resource strong{color:var(--text);}
+  .resource a{color:var(--signal);font-weight:600;}
+  .cta-final{text-align:center;padding:46px 0;}
+  .cta-row{display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+  .btn{display:inline-block;padding:13px 28px;border-radius:8px;background:var(--signal);color:var(--signal-foreground);font-weight:600;text-decoration:none;}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+  footer{padding:28px 0 56px;color:var(--muted);font-size:0.82rem;border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="mark">▲</span><span class="brand-word">InMovement</span><span class="tagline">personal poker improvement system</span></div>
+    <div class="confidential">Lien privé sans compte — accès à toute personne qui le possède ; suppression sous 90 jours maximum</div>
+  </div>
+</header>
+<div style="background:#211F29;border-bottom:1px solid #2C2A35;padding:10px 24px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;letter-spacing:0.05em;color:#8B6BFF;">⚠ DÉMO — analyse générée sur un échantillon de mains 100% fictif, pour montrer le format du check-up. Ce n'est pas ton rapport.</div>
+
+<!-- ============================================================
+     GABARIT DE RESTITUTION — À REMPLIR À LA MAIN PAR CHECK-UP.
+     Remplacer chaque {{CHAMP}} par le contenu réel du joueur.
+     Dupliquer ce fichier avec un nom imprévisible par joueur,
+     ex. /rapports/8f2a1c94.html, et n'envoyer le lien qu'en privé.
+     ============================================================ -->
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Écran 1 — Check-up complete</div>
+    <h2>9 000 mains analysées, dans 30 fichier(s) d'export</h2>
+    <p>Format : NLHE 6-max cash game online. Qualité des données : Aucune erreur technique de parsing signalée ; relecture toujours nécessaire.</p>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Écran 2 — Ta priorité</div>
+    <div class="priority-box">
+      <h2>Fold to 3-bet — concentré sur les opens BTN</h2>
+      <p>Face à un 3-bet après avoir ouvert depuis BTN, tu abandonnes 83.8% du temps sur 136 situations — nettement au-dessus de ta moyenne de fold face au 3-bet depuis les autres positions d&#x27;ouverture (54.8%).</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Écran 3 — Pourquoi cette priorité</div>
+    <h2>Pourquoi commencer par ce point</h2>
+    <table class="factors">
+      <tr><td class="k">Impact</td><td>High</td></tr>
+      <tr><td class="k">Fréquence</td><td>Medium</td></tr>
+      <tr><td class="k">Confiance</td><td>High</td></tr>
+      <tr><td class="k">Trainabilité</td><td>High</td></tr>
+      <tr><td class="k">Effort</td><td>Low</td></tr>
+    </table>
+    <p class="note">Le niveau de confiance reflète des seuils préliminaires de volume et de cohérence interne ; ce n'est ni une probabilité d'exactitude ni une validation sur une cohorte réelle.</p>
+    <p style="margin-top:16px;">Cette priorité obtient le meilleur score parmi les signaux en confiance High. Les autres pistes restent en réserve pour ne pas disperser ton travail.</p>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Écran 4 — Les éléments observés</div>
+    <h2>Sur quelles données ça repose</h2>
+    <ul class="evidence">
+      <li>83.8% fold / 14.0% call / 2.2% 4-bet sur 136 situations</li>
+      <li>Fold% par position d&#x27;ouverture : BTN 83.8%, SB 70.0%, CO 60.0%, HJ 54.3%, UTG 48.9%</li>
+      <li>Les limites de session réelles ne sont pas identifiables à partir des exports.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Écran 5 — Une hypothèse à vérifier</div>
+    <h2>Ce que les données suggèrent</h2>
+    <p>Ta range d&#x27;open depuis BTN est probablement trop large pour la défendre correctement face à un 3-bet, ou tu sur-values le fold dans ce spot précis.</p>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Écran 6 — La prochaine étape</div>
+    <h2>Une seule chose à faire</h2>
+    <p>Pendant tes deux prochaines sessions, marque jusqu&#x27;à trois mains où « Fold to 3-bet — concentré sur les opens BTN » se présente. On en reverra une ensemble avant de décider quoi changer.</p>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Écran 7 — Pour commencer</div>
+    <h2>Une ressource, pas un programme</h2>
+    <div class="resource"><strong>Poker Académie</strong> (ÉCRIT · FR · GRATUIT) — <a href="https://www.poker-academie.com/apprendre-poker/strategie-poker/lart-de-la-defense-dans-les-pots-3bet">L&#x27;Art de la défense dans les pots 3bet</a></div>
+    <p style="margin-top:14px;font-size:0.85rem;">Commence par celle-ci. Tu n'as pas besoin d'en consulter d'autres pour l'instant.</p>
+  </div>
+</section>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Écran 8 — Vérifier</div>
+    <h2>Quand on revérifiera</h2>
+    <p>Seuil de vérification : <strong>≥ 100 nouvelles situations facing 3-bet sur la position concernée</strong>.</p>
+    <p>Estimation indicative pour cette démo (données synthétiques) : à un rythme de jeu moyen déclaré en intake, ce seuil est généralement atteint en 2 à 4 semaines de jeu régulier.</p>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="wrap">
+    <p>Prêt·e à démarrer ton Improvement Cycle ?</p>
+    <div class="cta-row">
+      <a class="btn" href="mailto:hello@inmovmt.com?subject=Improvement%20Cycle%20-%20Exemple">Démarrer mon Improvement Cycle</a>
+      <a class="btn btn-ghost" href="mailto:hello@inmovmt.com?subject=Ce%20check-up%20ne%20me%20semble%20pas%20juste%20-%20Exemple&body=Choisis%20la%20raison%20qui%20correspond%20le%20mieux%20(garde%20une%20seule%20ligne%2C%20modifie%20ou%20pr%C3%A9cise%20librement)%20%3A%0A%0A-%20Je%20travaille%20d%C3%A9j%C3%A0%20ce%20point%0A-%20Cet%20%C3%A9chantillon%20de%20mains%20n'est%20pas%20repr%C3%A9sentatif%0A-%20Le%20contexte%20de%20jeu%20n'est%20pas%20le%20bon%0A-%20Je%20ne%20suis%20pas%20d'accord%20avec%20l'analyse%0A-%20Autre%20(pr%C3%A9cise)%20%3A">Ce point ne me semble pas juste</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Cette page t'est destinée personnellement — merci de ne pas la partager publiquement.
+    Tes hand histories restent privées et ne sont jamais partagées avec un tiers. Une question,
+    une envie de suppression de tes données ? Écris simplement à
+    <strong style="color:var(--text);">hello@inmovmt.com</strong>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

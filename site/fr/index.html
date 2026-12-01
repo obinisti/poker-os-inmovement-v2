@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InMovement Poker — Personal Poker Improvement System | Toujours savoir sur quoi travailler ensuite</title>
+<meta name="description" content="Tes données de poker te disent ce qui s'est passé. On te dit sur quoi travailler ensuite. Un check-up gratuit qui analyse tes mains et te donne une seule priorité claire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0E13;
+    --surface:#18171E;
+    --surface-2:#211F29;
+    --border:#2C2A35;
+    --text:#F3F1F7;
+    --muted:#9A93AC;
+    --signal:#8B6BFF;
+    --signal-dim:rgba(139,107,255,0.15);
+    --signal-foreground:#FFFFFF;
+    --radius:10px;
+    --maxw:1080px;
+    --font-display:'Poppins',sans-serif;
+    --font-body:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand-word{font-family:var(--font-display);font-weight:700;letter-spacing:-0.3px;}
+  a{color:var(--signal);}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:0.72rem;font-weight:500;
+    letter-spacing:0.14em;text-transform:uppercase;color:var(--signal);margin:0 0 14px;
+  }
+  header.site{position:sticky;top:0;z-index:20;background:rgba(15,14,19,0.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);}
+  .brand .mark{
+    width:28px;height:28px;border-radius:6px;border:1px solid rgba(139,107,255,0.4);
+    background:var(--signal-dim);display:grid;place-items:center;
+    font-family:var(--font-mono);font-size:12px;color:var(--signal);
+  }
+  .brand-word{font-size:0.98rem;}
+  .brand .tagline{
+    font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--muted);border-left:1px solid var(--border);padding-left:10px;margin-left:2px;
+  }
+  @media (max-width:760px){ .brand .tagline{display:none;} }
+  nav.top{display:flex;align-items:center;gap:20px;}
+  nav.top a.navlink{color:var(--muted);text-decoration:none;font-size:0.9rem;font-weight:600;}
+  nav.top a.navlink:hover{color:var(--text);}
+  @media (max-width:680px){ nav.top a.navlink{display:none;} }
+  .langtoggle{display:inline-flex;align-items:center;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:3px;font-family:var(--font-mono);font-size:0.7rem;}
+  .langtoggle a{
+    padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);
+    text-transform:uppercase;letter-spacing:0.08em;
+  }
+  .langtoggle a.active{background:var(--signal);color:var(--signal-foreground);}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:11px 20px;border-radius:8px;font-weight:600;font-size:0.92rem;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+    font-family:var(--font-body);transition:opacity 0.15s ease,transform 0.15s ease;
+  }
+  .btn:hover{opacity:0.9;transform:translateY(-1px);}
+  .btn-primary{background:var(--signal);color:var(--signal-foreground);}
+  .btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border);}
+  .btn-header{padding:8px 16px;font-size:0.85rem;}
+  .hero{padding:72px 0 64px;}
+  h1{font-size:2.6rem;line-height:1.12;margin:18px 0 20px;max-width:820px;}
+  h1 .signal{color:var(--signal);}
+  .hero p.sub{color:var(--muted);font-size:1.12rem;max-width:640px;margin:0 0 30px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .trust-line{margin-top:20px;font-family:var(--font-mono);font-size:0.76rem;color:var(--muted);}
+  @media (max-width:680px){ h1{font-size:2rem;} }
+  section{padding:56px 0;}
+  section h2{font-size:1.6rem;margin:0 0 12px;}
+  section .lead{color:var(--muted);margin:0 0 30px;max-width:640px;}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  @media (max-width:760px){ .two-col{grid-template-columns:1fr;gap:24px;} }
+  .quote-stack{display:grid;gap:12px;}
+  .quote-card{padding:18px 20px;font-size:0.95rem;color:var(--muted);font-style:italic;}
+  .mech-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px;}
+  @media (max-width:900px){ .mech-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .mech-grid{grid-template-columns:1fr;} }
+  .mech-card{padding:18px;}
+  .mech-card .n{font-family:var(--font-mono);font-size:0.72rem;color:var(--signal);}
+  .mech-card strong{display:block;margin:8px 0 4px;font-family:var(--font-display);font-size:0.95rem;}
+  .mech-card span{color:var(--muted);font-size:0.85rem;}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:step;}
+  ol.steps li{counter-increment:step;display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--border);}
+  ol.steps li:last-child{border-bottom:none;}
+  ol.steps li::before{
+    content:counter(step,decimal-leading-zero);font-family:var(--font-mono);
+    flex:0 0 auto;color:var(--signal);font-size:0.85rem;padding-top:2px;
+  }
+  ol.steps li div strong{display:block;margin-bottom:2px;font-family:var(--font-display);font-size:0.98rem;}
+  ol.steps li div span{color:var(--muted);font-size:0.94rem;}
+  .sample{overflow:hidden;}
+  .sample-head{border-bottom:1px solid var(--border);padding:16px 24px;}
+  .sample-body{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;padding:24px;}
+  @media (max-width:760px){ .sample-body{grid-template-columns:1fr;} }
+  .sample-tag{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.1em;color:var(--signal);}
+  .sample-body h3{font-size:1.4rem;margin:8px 0 12px;}
+  .sample-body p{color:var(--muted);margin:0 0 10px;}
+  .sample-body .sample-action{font-style:italic;color:var(--muted);font-size:0.9rem;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-self:start;}
+  .stat-tile{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:14px;}
+  .stat-tile .k{font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);}
+  .stat-tile .v{font-family:var(--font-display);font-size:1.5rem;margin-top:6px;}
+  .qa-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+  @media (max-width:900px){ .qa-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .qa-grid{grid-template-columns:1fr;} }
+  .qa-card{padding:18px 16px;}
+  .qa-card .num{font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.1em;color:var(--signal);display:block;margin-bottom:8px;}
+  .qa-card strong{display:block;margin-bottom:4px;font-family:var(--font-display);font-size:0.92rem;}
+  .qa-card span{color:var(--muted);font-size:0.85rem;}
+  ul.plain{margin:0;padding-left:0;color:var(--muted);list-style:none;}
+  ul.plain li{margin-bottom:10px;padding-left:24px;position:relative;}
+  ul.plain li::before{content:"–";position:absolute;left:0;color:var(--signal);font-weight:700;}
+  .limits-box{padding:26px 28px;}
+  .limits-box h3{margin-top:0;font-size:1rem;font-family:var(--font-display);}
+  .limits-box ul{margin:0;padding-left:0;list-style:none;}
+  .limits-box li{margin-bottom:12px;color:var(--muted);padding-left:22px;position:relative;font-size:0.94rem;}
+  .limits-box li::before{content:"→";position:absolute;left:0;color:var(--signal);}
+  .limits-box strong{color:var(--text);}
+  .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  @media (max-width:720px){ .trust-grid{grid-template-columns:1fr;} }
+  .trust-grid .panel{padding:20px 22px;}
+  .trust-grid h3{margin:0 0 8px;font-size:0.98rem;font-family:var(--font-display);}
+  .trust-grid p{margin:0;color:var(--muted);font-size:0.9rem;}
+  .icp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:720px){ .icp-grid{grid-template-columns:1fr;} }
+  .icp-grid .panel{padding:22px 24px;}
+  .icp-grid h3{margin:0 0 10px;font-size:0.98rem;font-family:var(--font-display);}
+  .icp-grid p{margin:0;color:var(--muted);font-size:0.94rem;}
+  .final-cta{padding:44px 40px;text-align:left;}
+  .final-cta-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;}
+  .final-cta h2{margin:0 0 8px;font-size:1.5rem;max-width:480px;}
+  .final-cta p{margin:0;color:var(--muted);max-width:440px;}
+  .join-box{padding:36px 40px;}
+  .join-box h2{margin:0 0 12px;}
+  .join-box p.lead{max-width:640px;}
+  small.note{display:block;margin-top:16px;color:var(--muted);font-size:0.8rem;font-family:var(--font-mono);}
+  footer{padding:36px 0 56px;color:var(--muted);font-size:0.85rem;border-top:1px solid var(--border);margin-top:20px;}
+  footer .wrap{display:flex;flex-direction:column;gap:8px;}
+  footer strong{color:var(--text);}
+  code.email{color:var(--signal);font-weight:600;font-family:var(--font-mono);font-size:0.85em;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">▲</span><span class="brand-word">InMovement</span><span class="tagline">personal poker improvement system</span></a>
+    <nav class="top">
+      <a class="navlink" href="#comment">Comment ça marche</a>
+      <a class="navlink" href="#limites">Limites</a>
+      <a class="navlink" href="#securite">Sécurité</a>
+      <span class="langtoggle"><a href="../index.html">en</a><a class="active" href="index.html">fr</a></span>
+      <a class="btn btn-primary btn-header" href="#rejoindre">Check-up gratuit</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Cash NLHE 6-max en ligne · Beta privée · EN / FR</p>
+    <h1>Tes données de poker te disent ce qui s'est passé.<br><span class="signal">On te dit sur quoi travailler ensuite.</span></h1>
+    <p class="sub">Pas un solver. Pas un tracker. Pas une bibliothèque de cours de plus. Un système qui lit tes propres mains, choisit le seul comportement qui mérite ta prochaine heure d'étude, et revient vérifier s'il a changé.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#rejoindre">Rejoindre la beta →</a>
+      <a class="btn btn-ghost" href="#comment">Voir comment ça marche</a>
+    </div>
+    <p class="trust-line">Aucun abonnement tracker requis · fichiers bruts supprimés peu après l'analyse · Winamax · PokerStars · GGPoker</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <p class="eyebrow">Le problème</p>
+        <h2>Tu as déjà assez d'outils poker. Il te manque un système.</h2>
+        <p class="lead" style="margin-bottom:0;">Tracker, solver, vidéos, notes, Discord, coach. Plusieurs sources, presque aucune priorisation, et quasiment aucun moyen de mesurer si ton étude a vraiment changé quelque chose.</p>
+      </div>
+      <div class="quote-stack">
+        <div class="panel quote-card">« J'ai étudié 6 heures cette semaine. Sur quoi, exactement ? »</div>
+        <div class="panel quote-card">« Mon tracker affiche 200 stats. Laquelle compte ? »</div>
+        <div class="panel quote-card">« Je crois avoir corrigé un leak. Vraiment ? Aucune idée. »</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Ce que c'est — et ce que ce n'est pas</p>
+    <h2>Pour que tu saches exactement à quoi t'attendre avant d'envoyer quoi que ce soit.</h2>
+    <div class="two-col" style="align-items:stretch;">
+      <div class="panel" style="padding:24px 26px;">
+        <h3 style="margin:0 0 10px;font-size:1rem;">✕ Ce n'est pas</h3>
+        <p style="margin:0;color:var(--muted);font-size:0.95rem;">Un rapport statistique de plus, un dashboard de winrate, un remplaçant de ton tracker ou de ton solver, ni une assistance en temps réel pendant que tu joues.</p>
+      </div>
+      <div class="panel" style="padding:24px 26px;border-color:rgba(139,107,255,0.35);">
+        <h3 style="margin:0 0 10px;font-size:1rem;color:var(--signal);">✓ C'est</h3>
+        <p style="margin:0;color:var(--muted);font-size:0.95rem;">Un diagnostic de priorité : parmi tout ce que le système observe dans tes mains, voici LA chose qui mérite ton temps d'étude maintenant — expliquée, sourcée, et vérifiable la semaine suivante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Le mécanisme</p>
+    <h2>Un cycle d'amélioration, bouclé.</h2>
+    <div class="mech-grid">
+      <div class="panel mech-card"><span class="n">01</span><strong>Données</strong><span>Tes hand histories, analysées</span></div>
+      <div class="panel mech-card"><span class="n">02</span><strong>Priorité</strong><span>Une chose, pas douze</span></div>
+      <div class="panel mech-card"><span class="n">03</span><strong>Action</strong><span>Une chose à tester en jeu</span></div>
+      <div class="panel mech-card"><span class="n">04</span><strong>Nouvelles mains</strong><span>Tu continues à jouer</span></div>
+      <div class="panel mech-card"><span class="n">05</span><strong>Vérifier</strong><span>Le comportement a changé ?</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap panel sample">
+    <div class="sample-head"><p class="eyebrow" style="margin:0;">Exemple de restitution</p></div>
+    <div class="sample-body">
+      <div>
+        <p class="sample-tag">TA PRIORITÉ #1</p>
+        <h3>Sur-fold face au c-bet flop, hors position</h3>
+        <p>Tu as foldé dans 71 % des 96 situations comparables où tu étais hors position face à une mise de continuation au flop. Ce taux mérite une relecture ; il ne prouve pas, à lui seul, que tu abandonnes trop souvent.</p>
+        <p class="sample-action">Pendant tes deux prochaines sessions, marque jusqu'à trois mains dans ce spot. On en reverra une ensemble avant de décider quoi changer.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-tile"><div class="k">Situations</div><div class="v">96</div></div>
+        <div class="stat-tile"><div class="k">Sessions</div><div class="v">14</div></div>
+        <div class="stat-tile"><div class="k">Confiance</div><div class="v">Directional</div></div>
+      </div>
+    </div>
+    <div style="padding:0 24px 24px;border-top:1px solid var(--border);margin-top:4px;">
+      <a href="../demo-report.html" style="display:inline-block;margin-top:18px;color:var(--signal);font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.04em;">
+        → Lance le check-up sur un échantillon de démo (420 mains, moteur réel, mains fictives)
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="comment">
+  <div class="wrap">
+    <p class="eyebrow">Comment ça marche — beta</p>
+    <h2>Intake réel, moteur réel, relu par un humain avant envoi.</h2>
+    <p class="lead">Le moteur qui lit tes mains est réel et tourne automatiquement. Ce qui reste manuel, volontairement, c'est la dernière étape : je relis personnellement chaque rapport avant envoi — jusqu'à ce que le moteur ait fait ses preuves sur assez de vraies mains de cash game, pas seulement synthétiques.</p>
+    <ol class="steps">
+      <li><div><strong>Tu remplis le formulaire de check-up</strong><span> — format, niveau, objectif, temps d'étude, outils, et tes hand histories, tout en un seul formulaire.</span></div></li>
+      <li><div><strong>Tes hand histories sont analysées</strong><span> — en privé, jamais publié ni partagé. Le moteur Core 8 tourne automatiquement ; le fichier brut est supprimé peu après.</span></div></li>
+      <li><div><strong>Je relis avant tout envoi</strong><span> — je vérifie le niveau de preuve, je passe au crible la priorité choisie par le moteur, et je l'écarte si elle ne tient pas la route.</span></div></li>
+      <li><div><strong>Tu reçois ton check-up</strong><span> — une priorité, les éléments qui l'étayent, une action à tester et une ressource pour commencer. Un lien vers une page web privée, par e-mail.</span></div></li>
+      <li><div><strong>Tu rejoues, tu renvoies</strong><span> — après un volume de mains comparables suffisant, on revérifie si ton comportement a changé. Pas juste si tu as gagné plus.</span></div></li>
+    </ol>
+    <a href="checkup.html" class="btn btn-primary" style="margin-top:8px;">Démarrer ton check-up</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Les cinq réponses</p>
+    <h2>Les 5 questions auxquelles répond chaque check-up</h2>
+    <p class="lead">C'est tout le produit — s'il y avait un écran de plus qui ne sert à aucune de ces réponses, on l'aurait supprimé.</p>
+    <div class="qa-grid">
+      <div class="panel qa-card"><span class="num">QUOI</span><strong>Quel comportement</strong><span>travailler précisément.</span></div>
+      <div class="panel qa-card"><span class="num">POURQUOI</span><strong>Ce point plutôt qu'un autre</strong><span>leak potentiel.</span></div>
+      <div class="panel qa-card"><span class="num">PREUVE</span><strong>Sur quelles mains</strong><span>et quelles données.</span></div>
+      <div class="panel qa-card"><span class="num">COMMENT</span><strong>Comment le travailler</strong><span>concrètement cette semaine.</span></div>
+      <div class="panel qa-card"><span class="num">QUAND</span><strong>Revérifier</strong><span>à partir de combien de mains.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Par choix</p>
+    <h2>Ce que le check-up ne fait volontairement pas</h2>
+    <p class="lead">Pas par manque de temps — par choix. Un check-up qui essaie de tout montrer n'aide à décider de rien.</p>
+    <ul class="plain">
+      <li>Pas de dashboard de winrate ni de graphe de bankroll.</li>
+      <li>Pas de liste de 100 statistiques ni de leaderboard.</li>
+      <li>Pas de charts GTO ni de sortie de solver — ça, c'est le travail de ton outil GTO, pas le mien.</li>
+      <li>Pas de conseil pendant que tu joues, jamais. Uniquement pre-session, post-session et hors-table.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="wrap">
+    <p class="eyebrow">En toute transparence</p>
+    <h2>Limites de la beta</h2>
+    <p class="lead">Le but de cette beta est d'apprendre, pas de vendre. Voici exactement ce qui n'est pas encore prêt.</p>
+    <div class="panel limits-box">
+      <h3>À savoir avant de t'inscrire</h3>
+      <ul>
+        <li><strong>Format supporté :</strong> cash game NLHE 6-max en ligne uniquement. Pas de MTT, Spin & Go, PLO ou live pour l'instant.</li>
+        <li><strong>Salles supportées :</strong> Winamax, PokerStars et GGPoker/GGNetwork. Une autre salle ? Écris-moi quand même, ça m'aide à prioriser la suite.</li>
+        <li><strong>Relu par un humain, pas instantané :</strong> le moteur d'analyse est automatisé et réel, mais je relis personnellement chaque rapport avant envoi — compte quelques jours de délai, pas une réponse instantanée.</li>
+        <li><strong>Aucun outil temps réel :</strong> ce système ne t'assiste jamais pendant une main. Il t'aide entre les sessions.</li>
+        <li><strong>Aucune promesse de résultat :</strong> l'objectif est de vérifier si ton comportement change, pas de garantir un gain ou une hausse de winrate.</li>
+        <li><strong>Places limitées :</strong> je prends un petit nombre de joueurs à la fois pour garder une vraie qualité d'analyse.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="securite">
+  <div class="wrap">
+    <p class="eyebrow">Sécurité et données</p>
+    <h2>La confiance se prouve, elle ne se déclare pas.</h2>
+    <p class="lead">Un produit qui demande tes hand histories doit la mériter.</p>
+    <div class="trust-grid">
+      <div class="panel"><h3>Tes mains restent privées</h3><p>Elles ne sont jamais publiées, revendues, ni partagées avec un tiers. Elles servent uniquement à préparer ton check-up.</p></div>
+      <div class="panel"><h3>Suppression simple</h3><p>Le fichier brut est supprimé peu de temps après l'analyse. Les données extraites ne sont conservées qu'avec ton accord explicite.</p></div>
+      <div class="panel"><h3>« Supprime mes données »</h3><p>Une simple demande suffit, à tout moment — c'est immédiat, sans justification à donner.</p></div>
+      <div class="panel"><h3>Jamais de lecture en direct</h3><p>Aucun accès à tes tables pendant que tu joues, aucun scraping. Uniquement des exports que tu m'envoies toi-même, après coup.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Es-tu concerné ?</p>
+    <h2>Pour qui, et pour qui pas encore</h2>
+    <div class="icp-grid">
+      <div class="panel"><h3 style="color:var(--signal);">✓ C'est pour toi si</h3><p>Tu peux exporter ou fournir tes hand histories, tu as déjà essayé d'étudier ton jeu et tu sens que tu manques d'une vraie priorisation, tu es prêt à revenir avec de nouvelles mains pour vérifier si ça a bougé, et tu acceptes un produit encore imparfait en échange d'un vrai suivi personnalisé.</p></div>
+      <div class="panel"><h3>○ Pas encore, si</h3><p>Tu ne sais pas récupérer tes hand histories (je peux t'expliquer où les trouver selon ta salle — écris-moi quand même), tu cherches une assistance pendant que tu joues, ou tu veux d'abord un dashboard de statistiques complet plutôt qu'une seule priorité claire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap panel final-cta">
+    <div class="final-cta-inner">
+      <div>
+        <h2>Garde les outils que tu aimes.</h2>
+        <p>Chaque recommandation pointe vers la meilleure ressource pour le job — gratuite, externe, ou déjà en ta possession.</p>
+      </div>
+      <a class="btn btn-primary" href="#rejoindre">Démarrer le check-up</a>
+    </div>
+  </div>
+</section>
+
+<section id="rejoindre">
+  <div class="wrap panel join-box">
+    <p class="eyebrow">Rejoindre la beta</p>
+    <h2>Démarre ton check-up.</h2>
+    <p class="lead">Un seul formulaire : ta salle et ton format
+    de jeu, ton niveau/expérience, ton objectif principal, le temps que tu peux consacrer à l'étude
+    par semaine, les outils que tu utilises déjà, ce que TOI tu penses être ton
+    plus gros point faible en ce moment, et tes hand histories — tout au même endroit.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="checkup.html">
+        Démarrer ton check-up
+      </a>
+      <a class="btn btn-ghost"
+         href="mailto:hello@inmovmt.com?subject=Liste%20d%27attente%20InMovement&body=Je%20n'ai%20pas%20encore%20de%20hand%20history%20exploitable%2C%20mais%20je%20veux%20suivre%20le%20projet.">
+        Pas de hand history ? Liste d'attente
+      </a>
+    </div>
+    <small class="note">Réponse relue par un humain, généralement sous quelques jours. Aucune carte bancaire, aucun engagement.</small>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>InMovement — Personal Poker Improvement System.</strong> Un projet indépendant, construit et opéré par
+    un joueur, pas par une salle de poker ni un fournisseur d'outils. Il ne garantit aucun gain,
+    aucune hausse de winrate à court terme, et ne remplace ni ton tracker ni ton outil GTO.</p>
+    <p>Une question avant d'écrire ? <code class="email">hello@inmovmt.com</code> · <a href="../index.html">Read this in English</a> · <a href="legal.html">Mentions légales & confidentialité</a> · <a href="vision.html">Vers quoi ça va</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
